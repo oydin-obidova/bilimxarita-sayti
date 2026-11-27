@@ -1,0 +1,218 @@
+/* BilimXarita AI — umumiy dizayn */
+:root {
+  --primary: #1F6FEB;
+  --primary-dark: #1557c0;
+  --primary-soft: #eaf2ff;
+  --purple: #7c3aed;
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --text: #172033;
+  --muted: #667085;
+  --border: #e5eaf2;
+  --shadow: 0 12px 32px rgba(22, 40, 75, .08);
+  --radius: 20px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: Inter, "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-dark); }
+img { max-width: 100%; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.035em; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.8rem); }
+h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); }
+p { margin-top: 0; }
+
+/* Header: logo chapda, menyu o‘ngda, oq fon va yengil soya */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; padding: 15px max(5vw, 24px);
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 3px 18px rgba(24, 39, 75, .07);
+  border-bottom: 1px solid rgba(229,234,242,.8);
+  backdrop-filter: blur(12px);
+}
+.site-logo {
+  color: var(--text); font-weight: 850; font-size: 1.2rem;
+  letter-spacing: -.04em; white-space: nowrap;
+}
+.site-logo::before {
+  content: "✦"; display: inline-grid; place-items: center;
+  width: 36px; height: 36px; margin-right: 9px; border-radius: 12px;
+  color: #fff; background: linear-gradient(135deg, var(--primary), var(--purple));
+  vertical-align: middle; font-size: 1rem;
+}
+.site-nav ul, .footer-nav ul {
+  display: flex; align-items: center; gap: 22px;
+  list-style: none; margin: 0; padding: 0;
+}
+.site-nav a { color: #536078; font-size: .92rem; font-weight: 650; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--primary); }
+.theme-button {
+  border: 1px solid var(--border); border-radius: 12px; padding: 9px 13px;
+  background: #fff; color: var(--text); font: inherit; font-size: .84rem;
+  font-weight: 700; cursor: pointer;
+}
+
+/* Sahifa konteyneri va bo‘limlar */
+.page-main { width: min(1120px, 100% - 40px); margin: 0 auto; padding: 48px 0 76px; }
+.page-main > section { margin: 0 0 54px; }
+.page-main > section > h2 { margin: 0 0 14px; }
+.page-main > section > p { color: var(--muted); }
+
+/* Banner: ko‘kdan binafsharangga gradient va oq tugma */
+.hero {
+  padding: clamp(30px, 5vw, 64px);
+  border-radius: 28px;
+  color: #fff;
+  background: linear-gradient(120deg, #1F6FEB 0%, #4f46e5 55%, #7c3aed 100%);
+  box-shadow: 0 20px 50px rgba(55, 89, 220, .20);
+}
+.hero > p:first-child {
+  display: inline-block; margin: 0 0 15px; padding: 7px 13px;
+  color: #fff; background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+  font-size: .84rem; font-weight: 750;
+}
+.hero h1 { max-width: 800px; margin: 0 0 18px; }
+.hero > p:nth-of-type(2) { max-width: 760px; color: rgba(255,255,255,.88); font-size: 1.08rem; margin-bottom: 27px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 11px 18px; border-radius: 12px;
+  font-weight: 750; text-align: center; transition: .18s ease;
+}
+.button:hover { transform: translateY(-2px); }
+.button-white { background: #fff; color: var(--primary); }
+.button-white:hover { background: #f0f5ff; color: var(--primary-dark); }
+.button-outline-light { color: #fff; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.08); margin-left: 8px; }
+.button-outline-light:hover { color: #fff; background: rgba(255,255,255,.18); }
+.button-primary { color: #fff; background: var(--primary); }
+.button-primary:hover { color: #fff; background: var(--primary-dark); }
+
+/* Afzalliklar: oq kartochkalar to‘ri */
+.feature-section > article, .map-section > article, .direction-card, .step-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px; box-shadow: 0 5px 18px rgba(22,40,75,.035);
+}
+.feature-section { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.feature-section > h2, .feature-section > p { grid-column: 1 / -1; }
+.feature-section > article h3 { margin: 0 0 8px; }
+.feature-section > article p { margin: 0; color: var(--muted); }
+
+/* Qadamlar: diagnostika jarayonini tartibli ko‘rsatish */
+.steps-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 0; list-style: none; counter-reset: step; }
+.step-card { counter-increment: step; }
+.step-card::before { content: "0" counter(step); display: block; color: var(--primary); font-weight: 850; font-size: 1.15rem; margin-bottom: 12px; }
+.step-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.step-card p { color: var(--muted); font-size: .92rem; margin: 0; }
+
+/* Demo bilim xaritasi: mavzular va progress indikatorlari */
+.map-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.map-section > h2, .map-section > p { grid-column: 1 / -1; }
+.map-section > article h3 { margin: 0 0 8px; }
+.map-section > article p { margin: 0 0 10px; color: var(--muted); }
+.skill-progress { width: 100%; height: 9px; accent-color: var(--primary); }
+
+/* IT yo‘nalishlari: tanlash uchun kartochkalar */
+.directions-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.directions-section > h2, .directions-section > p { grid-column: 1 / -1; }
+.direction-card h3 { margin: 0 0 8px; }
+.direction-card p { color: var(--muted); margin: 0 0 12px; }
+.direction-card .button { width: 100%; }
+
+/* Bosh sahifa yakuniy CTA */
+.final-cta, .catalog-cta {
+  padding: 34px; border-radius: 24px;
+  color: #fff; background: linear-gradient(120deg, #172554, #312e81);
+}
+.final-cta h2, .catalog-cta h2 { margin: 0 0 12px; }
+.final-cta p, .catalog-cta p { color: #dbeafe; }
+.final-cta .button, .catalog-cta .button { margin-top: 4px; }
+
+/* Katalog banner va yo‘nalish tabletkalari */
+.catalog-hero { margin-bottom: 38px !important; }
+.category-pills ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.category-pills a {
+  display: inline-flex; padding: 9px 16px; border-radius: 999px;
+  color: #fff; background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.35); font-weight: 750; font-size: .9rem;
+}
+.category-pills a:hover { color: var(--primary); background: #fff; }
+
+/* Katalog bo‘limlari va yo‘nalish kartochkalari */
+.catalog-section {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
+  margin-bottom: 28px; padding: 24px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 22px;
+  scroll-margin-top: 100px;
+}
+.catalog-section h2 { margin: 0; }
+.direction-product-card {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr; gap: 8px 24px;
+  padding: 18px; border: 1px solid var(--border); border-radius: 18px;
+  background: #fff; transition: box-shadow .2s ease, transform .2s ease;
+}
+.direction-product-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.direction-product-card img {
+  grid-column: 1; grid-row: 1 / span 4; display: block;
+  width: 100%; height: 170px; object-fit: cover; border-radius: 14px;
+  background: var(--primary-soft);
+}
+.direction-product-card h3 { margin: 0 0 4px; font-size: 1.25rem; }
+.direction-product-card p { color: var(--muted); margin: 0 0 6px; }
+.direction-product-card p strong { color: #35415a; }
+.direction-product-card .button { grid-column: 2; width: 100%; align-self: end; }
+
+/* Footer: pastki navigatsiya */
+.site-footer { padding: 30px max(5vw, 24px); background: #fff; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+.site-footer > p:first-child a { color: var(--text); font-weight: 850; }
+.footer-nav a { color: #536078; font-weight: 650; }
+.footer-nav ul { margin: 12px 0; }
+
+/* Planshet va kichik ekranlar */
+@media (max-width: 900px) {
+  .site-header { flex-wrap: wrap; }
+  .site-nav { order: 3; width: 100%; overflow-x: auto; }
+  .site-nav ul { gap: 16px; min-width: max-content; }
+  .page-main { padding-top: 30px; }
+  .steps-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .direction-product-card { grid-template-columns: 160px minmax(0, 1fr); gap: 8px 16px; }
+  .direction-product-card img { height: 145px; }
+}
+
+/* Telefon: header ustma-ust, banner ixcham va kartochkalar bir ustun */
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px; }
+  .site-logo { align-self: flex-start; font-size: 1.1rem; }
+  .site-nav { order: initial; width: 100%; }
+  .site-nav ul { flex-wrap: wrap; min-width: 0; gap: 8px 15px; }
+  .site-nav a { font-size: .85rem; }
+  .theme-button { align-self: flex-start; }
+  .page-main { width: min(100% - 28px, 1120px); padding: 22px 0 48px; }
+  .page-main > section { margin-bottom: 36px; }
+  .hero { padding: 27px 22px; border-radius: 21px; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .hero > p:nth-of-type(2) { font-size: .98rem; }
+  .button-outline-light { margin: 9px 0 0; }
+  .feature-section, .steps-list, .map-section, .directions-section { grid-template-columns: 1fr; }
+  .feature-section > h2, .feature-section > p,
+  .map-section > h2, .map-section > p,
+  .directions-section > h2, .directions-section > p { grid-column: auto; }
+  .feature-section > article, .map-section > article, .direction-card, .step-card { padding: 18px; }
+  .catalog-section { padding: 15px; }
+  .direction-product-card { grid-template-columns: 1fr; grid-template-rows: auto; gap: 10px; padding: 14px; }
+  .direction-product-card img { grid-column: 1; grid-row: auto; height: 190px; }
+  .direction-product-card .button { grid-column: 1; }
+  .final-cta, .catalog-cta { padding: 25px 20px; border-radius: 20px; }
+  .site-footer { padding: 26px 16px; }
+  .footer-nav ul { flex-wrap: wrap; gap: 12px 18px; }
+}
