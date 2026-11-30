@@ -3,6 +3,7 @@
 const MANBA_FAYL = "yonalishlar.json";
 const SAQLASH_KALITI = "bilimXaritaTanlanganYonalishlar";
 const OXIRGI_YONALISH_KALITI = "bilimXaritaOxirgiYonalish";
+const MAVZU_KALITI = "bilimXaritaMavzu";
 const XABAR_DAVOMIYLIGI = 2000;
 
 const TOIFA_NOMLARI = {
@@ -398,9 +399,69 @@ const diagnostikaBoshqaruvi = {
 window.BilimXaritaDiagnostika = diagnostikaBoshqaruvi;
 
 /**
+ * Saqlangan mavzuni (yorug‘ yoki qorong‘u) localStorage'dan o‘qiydi.
+ * @returns {"yorug"|"qorongu"}
+ */
+function saqlanganMavzuniYuklash() {
+  try {
+    const saqlanganMavzu = localStorage.getItem(MAVZU_KALITI);
+    return saqlanganMavzu === "qorongu" ? "qorongu" : "yorug";
+  } catch (xato) {
+    return "yorug";
+  }
+}
+
+/**
+ * Tanlangan mavzuni sahifaga qo‘llaydi va Light / Dark tugmalari matnini yangilaydi.
+ * @param {"yorug"|"qorongu"} mavzu
+ */
+function mavzuniQollash(mavzu) {
+  const qorongumi = mavzu === "qorongu";
+  document.documentElement.classList.toggle("qorongu-mavzu", qorongumi);
+
+  const mavzuTugmalari = document.querySelectorAll(".theme-button");
+  mavzuTugmalari.forEach((tugma) => {
+    tugma.textContent = qorongumi ? "☀️ Light" : "🌙 Dark";
+    tugma.setAttribute("aria-pressed", qorongumi ? "true" : "false");
+    tugma.setAttribute(
+      "aria-label",
+      qorongumi ? "Yorug‘ rejimga o‘tish" : "Qorong‘u rejimga o‘tish"
+    );
+  });
+}
+
+/**
+ * Yorug‘ va qorong‘u mavzu orasida almashadi hamda tanlovni saqlaydi.
+ */
+function mavzuniAlmashtirish() {
+  const hozirQorongumi = document.documentElement.classList.contains("qorongu-mavzu");
+  const yangiMavzu = hozirQorongumi ? "yorug" : "qorongu";
+
+  mavzuniQollash(yangiMavzu);
+  try {
+    localStorage.setItem(MAVZU_KALITI, yangiMavzu);
+  } catch (xato) {
+    // Brauzer xotirasi cheklangan bo‘lsa ham joriy sahifada mavzu almashadi
+  }
+}
+
+/**
+ * Sahifadagi barcha Light / Dark tugmalariga bosish hodisasini ulaydi.
+ */
+function mavzuTugmalariniFaollashtirish() {
+  const mavzuTugmalari = document.querySelectorAll(".theme-button");
+  mavzuTugmalari.forEach((tugma) => {
+    tugma.addEventListener("click", mavzuniAlmashtirish);
+  });
+}
+
+/**
  * Sahifa yuklanganda saqlangan holatni tiklaydi, JSON'ni yuklaydi va hodisalarni ulaydi.
  */
 async function ilovaniIshgaTushirish() {
+  mavzuniQollash(saqlanganMavzuniYuklash());
+  mavzuTugmalariniFaollashtirish();
+
   tanlanganYonalishlar = saqlanganYonalishlarniYuklash();
   sarlavhaSoniniYangilash();
   tugmalarniFaollashtirish();
