@@ -134,10 +134,12 @@ p { margin-top: 0; }
 
 /* IT yo‘nalishlari: tanlash uchun kartochkalar */
 .directions-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.directions-section > h2, .directions-section > p { grid-column: 1 / -1; }
+.directions-section > h2, .directions-section > p, .yonalishlar-tori { grid-column: 1 / -1; }
+.yonalishlar-tori { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.direction-card { display: flex; flex-direction: column; }
 .direction-card h3 { margin: 0 0 8px; }
 .direction-card p { color: var(--muted); margin: 0 0 12px; }
-.direction-card .button { width: 100%; }
+.direction-card .button { width: 100%; margin-top: auto; }
 
 /* Bosh sahifa yakuniy CTA */
 .final-cta, .catalog-cta {
@@ -216,10 +218,11 @@ p { margin-top: 0; }
   .hero h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
   .hero > p:nth-of-type(2) { font-size: .98rem; }
   .button-outline-light { margin: 9px 0 0; }
-  .feature-section, .steps-list, .map-section, .directions-section { grid-template-columns: 1fr; }
+  .feature-section, .steps-list, .map-section, .directions-section, .yonalishlar-tori { grid-template-columns: 1fr; }
   .feature-section > h2, .feature-section > p,
   .map-section > h2, .map-section > p,
-  .directions-section > h2, .directions-section > p { grid-column: auto; }
+  .directions-section > h2, .directions-section > p,
+  .yonalishlar-tori { grid-column: auto; }
   .feature-section > article, .map-section > article, .direction-card, .step-card { padding: 18px; }
   .catalog-section { padding: 15px; }
   .direction-product-card { grid-template-columns: 1fr; grid-template-rows: auto; gap: 10px; padding: 14px; }

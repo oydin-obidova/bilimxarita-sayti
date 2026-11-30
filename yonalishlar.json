@@ -1,0 +1,65 @@
+[
+  {
+    "id": "frontend",
+    "nomi": "Frontend",
+    "toifa": "web-va-dizayn",
+    "savollarSoni": 16,
+    "rasm": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 170'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%231F6FEB'/><stop offset='100%25' stop-color='%236366f1'/></linearGradient></defs><rect width='220' height='170' rx='14' fill='url(%23g1)'/><text x='110' y='88' text-anchor='middle' fill='white' font-family='sans-serif' font-size='26' font-weight='700'>&lt;HTML/&gt;</text><text x='110' y='118' text-anchor='middle' fill='%23dbeafe' font-family='sans-serif' font-size='14'>Frontend</text></svg>",
+    "tavsif": "HTML, CSS, JavaScript va zamonaviy foydalanuvchi interfeyslarini yaratish asoslarini qamrab oladi.",
+    "mashhur": true
+  },
+  {
+    "id": "backend",
+    "nomi": "Backend",
+    "toifa": "backend-va-xavfsizlik",
+    "savollarSoni": 18,
+    "rasm": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 170'><defs><linearGradient id='g3' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%230f172a'/><stop offset='100%25' stop-color='%231F6FEB'/></linearGradient></defs><rect width='220' height='170' rx='14' fill='url(%23g3)'/><text x='110' y='88' text-anchor='middle' fill='white' font-family='sans-serif' font-size='24' font-weight='700'>{ API }</text><text x='110' y='118' text-anchor='middle' fill='%2393c5fd' font-family='sans-serif' font-size='14'>Backend</text></svg>",
+    "tavsif": "Server mantiqi, REST API, ma’lumotlar bazasi va autentifikatsiya tizimlarini qurishni o‘rgatadi.",
+    "mashhur": true
+  },
+  {
+    "id": "ui-ux-design",
+    "nomi": "UI/UX Design",
+    "toifa": "web-va-dizayn",
+    "savollarSoni": 12,
+    "rasm": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 170'><defs><linearGradient id='g2' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%237c3aed'/><stop offset='100%25' stop-color='%23ec4899'/></linearGradient></defs><rect width='220' height='170' rx='14' fill='url(%23g2)'/><text x='110' y='88' text-anchor='middle' fill='white' font-family='sans-serif' font-size='24' font-weight='700'>UI / UX</text><text x='110' y='118' text-anchor='middle' fill='%23f3e8ff' font-family='sans-serif' font-size='14'>Dizayn tizimlari</text></svg>",
+    "tavsif": "Qulay, estetik va foydalanuvchi ehtiyojlariga mos raqamli mahsulot dizaynini loyihalashga yo‘naltirilgan.",
+    "mashhur": false
+  },
+  {
+    "id": "cybersecurity",
+    "nomi": "Cybersecurity",
+    "toifa": "backend-va-xavfsizlik",
+    "savollarSoni": 15,
+    "rasm": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 170'><defs><linearGradient id='g4' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%231e293b'/><stop offset='100%25' stop-color='%2310b981'/></linearGradient></defs><rect width='220' height='170' rx='14' fill='url(%23g4)'/><text x='110' y='88' text-anchor='middle' fill='white' font-family='sans-serif' font-size='22' font-weight='700'>SEC //</text><text x='110' y='118' text-anchor='middle' fill='%23d1fae5' font-family='sans-serif' font-size='14'>Cybersecurity</text></svg>",
+    "tavsif": "Tarmoqlar, veb-ilovalar va ma’lumotlarni kiberhujumlardan himoyalash ko‘nikmalarini tekshiradi.",
+    "mashhur": true
+  },
+  {
+    "id": "ai",
+    "nomi": "AI",
+    "toifa": "ai-va-malumotlar",
+    "savollarSoni": 20,
+    "rasm": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 170'><defs><linearGradient id='g5' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%234f46e5'/><stop offset='100%25' stop-color='%237c3aed'/></linearGradient></defs><rect width='220' height='170' rx='14' fill='url(%23g5)'/><text x='110' y='88' text-anchor='middle' fill='white' font-family='sans-serif' font-size='28' font-weight='700'>AI</text><text x='110' y='118' text-anchor='middle' fill='%23e0e7ff' font-family='sans-serif' font-size='14'>Sun’iy intellekt</text></svg>",
+    "tavsif": "Mashinaviy o‘rganish, neyron tarmoqlar va zamonaviy sun’iy intellekt tizimlari asoslarini qamrab oladi.",
+    "mashhur": true
+  },
+  {
+    "id": "data-science",
+    "nomi": "Data Science",
+    "toifa": "ai-va-malumotlar",
+    "savollarSoni": 14,
+    "rasm": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 170'><defs><linearGradient id='g6' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%230284c7'/><stop offset='100%25' stop-color='%234f46e5'/></linearGradient></defs><rect width='220' height='170' rx='14' fill='url(%23g6)'/><text x='110' y='88' text-anchor='middle' fill='white' font-family='sans-serif' font-size='22' font-weight='700'>DATA</text><text x='110' y='118' text-anchor='middle' fill='%23e0f2fe' font-family='sans-serif' font-size='14'>Data Science</text></svg>",
+    "tavsif": "Katta hajmdagi ma’lumotlarni tozalash, statistik tahlil qilish va bashoratlash modellari tuzishga qaratilgan.",
+    "mashhur": false
+  },
+  {
+    "id": "mobil-dasturlash",
+    "nomi": "Mobil dasturlash",
+    "toifa": "mobil-texnologiyalar",
+    "savollarSoni": 15,
+    "rasm": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 170'><defs><linearGradient id='g7' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%232563eb'/><stop offset='100%25' stop-color='%2306b6d4'/></linearGradient></defs><rect width='220' height='170' rx='14' fill='url(%23g7)'/><text x='110' y='88' text-anchor='middle' fill='white' font-family='sans-serif' font-size='22' font-weight='700'>MOBILE</text><text x='110' y='118' text-anchor='middle' fill='%23cffafe' font-family='sans-serif' font-size='14'>Ilovalar yaratish</text></svg>",
+    "tavsif": "Android va iOS platformalari uchun tezkor hamda qulay mobil ilovalar ishlab chiqish ko‘nikmalarini o‘z ichiga oladi.",
+    "mashhur": false
+  }
+]
