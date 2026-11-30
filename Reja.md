@@ -157,3 +157,64 @@ Ma’lumotlar `localStorage` da quyidagi JSON shaklida saqlanadi:
 | **Tayyor API shartnomalari** | JSON tuzilmasi `GET /api/directions`, `POST /api/diagnostic/analyze`, `GET /api/profile/roadmap`, `PATCH /api/profile/plan/:id` formatlariga mos yoziladi |
 | **Haqiqiy AI (LLM) konteksti** | `topicScores` va `gaps` ma’lumotlari AI modeliga prompt sifatida uzatishga tayyor JSON ko‘rinishida shakllantiriladi |
 | **Auth o‘rni** | `demo_user_01` tuzilmasi keyinchalik token (JWT) orqali kirish tizimiga UI ni buzmasdan ulanadi |
+# BilimXarita AI — IT yo‘nalishini tanlash funksiyasi
+
+## Vazifa: script.js yaratish
+
+1. `script.js` faylini yarat.
+2. Uni `index.html` va `katalog.html` sahifalariga `body` tegining yopilishidan oldin ulash.
+3. BilimXarita AI loyihasidagi IT yo‘nalishlarini tanlash funksiyasini JavaScript orqali ishlaydigan qil.
+
+### 1. Yo‘nalishlarni tanlash tugmalari
+
+- Har bir IT yo‘nalishi kartasida "Yo‘nalishni tanlash" tugmasi bo‘lsin.
+- Har bir tugmada yo‘nalish nomi `data-nomi` atributida va yo‘nalish identifikatori `data-id` atributida saqlansin.
+- Misol:
+
+`data-nomi="Backend"`  
+`data-id="backend"`
+
+- Yo‘nalishlar: Backend, Frontend, UI/UX Design, Cybersecurity, AI, Data Science va boshqa mavjud IT yo‘nalishlari.
+
+### 2. Header
+
+- Headerda "Tanlangan yo‘nalishlar" yozuvi bo‘lsin.
+- Uning yonida tanlangan yo‘nalishlar soni ko‘rsatilsin.
+- Boshlang‘ich holati: `Tanlangan yo‘nalishlar (0)`.
+- Foydalanuvchi yo‘nalish tanlaganda soni yangilansin.
+
+### 3. Tanlash funksiyasi
+
+Tugma bosilganda:
+
+- Tanlangan yo‘nalish ro‘yxatga qo‘shilsin.
+- Tanlangan yo‘nalishlar soni yangilansin.
+- Bir yo‘nalishni qayta-qayta tanlashga ruxsat berilmasin.
+- Agar yo‘nalish avval tanlangan bo‘lsa, foydalanuvchiga u allaqachon tanlanganligi haqida xabar berilsin.
+- Tanlangan yo‘nalish tugmasining matni "Tanlandi" ga o‘zgarsin.
+
+### 4. Diagnostikaga o'tish
+
+- Foydalanuvchi IT yo‘nalishini tanlaganidan keyin pastki qismda 2 soniya davomida xabar chiqsin.
+- Xabar namunasi: "Backend yo‘nalishi tanlandi. BilimXarita AI sizning bilim darajangizni aniqlashga tayyor!"
+- Tanlangan yo‘nalish foydalanuvchini diagnostika bosqichiga olib borish uchun saqlansin.
+- Diagnostika hali mavjud bo‘lmasa, diagnostika funksiyasi uchun keyinchalik ulash mumkin bo‘lgan tartibli struktura tayyorlansin.
+
+### 5. Console
+
+Har bir tanlash jarayonida Console'ga:
+
+- Tanlangan yo‘nalish nomi.
+- Tanlangan yo‘nalishlar soni.
+
+chiqarilsin.
+
+### 6. Kod talablari
+
+- O‘zgaruvchi va funksiya nomlari o‘zbek tilida yozilsin.
+- JavaScript kodi `script.js` ichida yozilsin.
+- Kod `index.html` va `katalog.html` sahifalarida xatosiz ishlasin.
+- Mavjud HTML, CSS, dizayn va boshqa funksiyalar buzilmasin.
+- Kod takrorlanmasin, tartibli va tushunarli yozilsin.
+- Faqat kerakli fayllarni o‘zgartir.
+- Ish tugagach, qaysi fayllar o‘zgartirilganini va nima qilinganini yozib ber.

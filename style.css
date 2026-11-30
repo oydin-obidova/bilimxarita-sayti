@@ -60,6 +60,15 @@ p { margin-top: 0; }
   background: #fff; color: var(--text); font: inherit; font-size: .84rem;
   font-weight: 700; cursor: pointer;
 }
+.header-amallar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.tanlangan-yonalishlar-korinishi {
+  margin: 0; padding: 8px 13px; border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary-dark);
+  border: 1px solid #cfe0ff; font-size: .85rem; font-weight: 700;
+  white-space: nowrap;
+}
 
 /* Sahifa konteyneri va bo‘limlar */
 .page-main { width: min(1120px, 100% - 40px); margin: 0 auto; padding: 48px 0 76px; }
@@ -85,8 +94,9 @@ p { margin-top: 0; }
 .hero > p:nth-of-type(2) { max-width: 760px; color: rgba(255,255,255,.88); font-size: 1.08rem; margin-bottom: 27px; }
 .button {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 11px 18px; border-radius: 12px;
-  font-weight: 750; text-align: center; transition: .18s ease;
+  min-height: 44px; padding: 11px 18px; border: none; border-radius: 12px;
+  font: inherit; font-weight: 750; text-align: center; cursor: pointer;
+  transition: .18s ease;
 }
 .button:hover { transform: translateY(-2px); }
 .button-white { background: #fff; color: var(--primary); }
@@ -95,6 +105,8 @@ p { margin-top: 0; }
 .button-outline-light:hover { color: #fff; background: rgba(255,255,255,.18); }
 .button-primary { color: #fff; background: var(--primary); }
 .button-primary:hover { color: #fff; background: var(--primary-dark); }
+.button-primary.tanlandi { background: #10b981; }
+.button-primary.tanlandi:hover { background: #059669; transform: none; }
 
 /* Afzalliklar: oq kartochkalar to‘ri */
 .feature-section > article, .map-section > article, .direction-card, .step-card {
@@ -197,6 +209,7 @@ p { margin-top: 0; }
   .site-nav ul { flex-wrap: wrap; min-width: 0; gap: 8px 15px; }
   .site-nav a { font-size: .85rem; }
   .theme-button { align-self: flex-start; }
+  .header-amallar { justify-content: space-between; }
   .page-main { width: min(100% - 28px, 1120px); padding: 22px 0 48px; }
   .page-main > section { margin-bottom: 36px; }
   .hero { padding: 27px 22px; border-radius: 21px; }
@@ -215,4 +228,23 @@ p { margin-top: 0; }
   .final-cta, .catalog-cta { padding: 25px 20px; border-radius: 20px; }
   .site-footer { padding: 26px 16px; }
   .footer-nav ul { flex-wrap: wrap; gap: 12px 18px; }
+}
+
+/* Pastki 2 soniyalik bildirishnoma */
+.xabar-qutisi {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50;
+  width: min(560px, calc(100% - 32px)); padding: 14px 20px;
+  border-radius: 14px; color: #fff; background: #172033;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, .28);
+  font-size: .94rem; font-weight: 600; text-align: center;
+  opacity: 0; pointer-events: none;
+  transform: translateX(-50%) translateY(14px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.xabar-qutisi.korinadigan {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.xabar-qutisi.ogohlantirish {
+  background: #b45309;
 }

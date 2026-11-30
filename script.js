@@ -1,0 +1,239 @@
+// BilimXarita AI — IT yo‘nalishini tanlash va diagnostika bosqichiga tayyorlash moduli
+
+const SAQLASH_KALITI = "bilimXaritaTanlanganYonalishlar";
+const OXIRGI_YONALISH_KALITI = "bilimXaritaOxirgiYonalish";
+const XABAR_DAVOMIYLIGI = 2000;
+
+let tanlanganYonalishlar = [];
+let xabarTaymeri = null;
+
+/**
+ * Saqlangan yo‘nalishlar ro‘yxatini localStorage'dan xavfsiz o‘qiydi.
+ * @returns {Array<{id: string, nomi: string, tanlanganVaqt: string}>}
+ */
+function saqlanganYonalishlarniYuklash() {
+  try {
+    const saqlanganMatn = localStorage.getItem(SAQLASH_KALITI);
+    if (!saqlanganMatn) {
+      return [];
+    }
+    const ajratilganRoyxat = JSON.parse(saqlanganMatn);
+    return Array.isArray(ajratilganRoyxat) ? ajratilganRoyxat : [];
+  } catch (xato) {
+    return [];
+  }
+}
+
+/**
+ * Tanlangan yo‘nalishlar ro‘yxatini va oxirgi tanlangan yo‘nalishni saqlaydi.
+ * @param {{id: string, nomi: string, tanlanganVaqt: string}|null} oxirgiYonalish
+ */
+function yonalishlarniSaqlash(oxirgiYonalish = null) {
+  try {
+    localStorage.setItem(SAQLASH_KALITI, JSON.stringify(tanlanganYonalishlar));
+    if (oxirgiYonalish) {
+      localStorage.setItem(OXIRGI_YONALISH_KALITI, JSON.stringify(oxirgiYonalish));
+    }
+  } catch (xato) {
+    // Brauzer xotirasi cheklangan bo‘lsa, xotiradagi ro‘yxat bilan ishlashda davom etadi
+  }
+}
+
+/**
+ * Berilgan yo‘nalish identifikatori avval tanlangan-tanlanmaganini tekshiradi.
+ * @param {string} yonalishId
+ * @returns {boolean}
+ */
+function yonalishTanlanganmi(yonalishId) {
+  return tanlanganYonalishlar.some((yonalish) => yonalish.id === yonalishId);
+}
+
+/**
+ * Header qismidagi tanlangan yo‘nalishlar sonini yangilaydi.
+ */
+function sarlavhaSoniniYangilash() {
+  const sonElementi = document.getElementById("tanlangan-yonalishlar-soni");
+  if (sonElementi) {
+    sonElementi.textContent = String(tanlanganYonalishlar.length);
+  }
+}
+
+/**
+ * Yo‘nalish tugmasini tanlangan holatga o‘tkazadi.
+ * @param {HTMLButtonElement} tugma
+ */
+function tugmaniTanlanganHolatgaOtkazish(tugma) {
+  tugma.textContent = "Tanlandi";
+  tugma.classList.add("tanlandi");
+  tugma.setAttribute("aria-pressed", "true");
+}
+
+/**
+ * Sahifadagi barcha yo‘nalish tugmalarining holatini ro‘yxatga moslashtiradi.
+ */
+function barchaTugmalarniYangilash() {
+  const tugmalar = document.querySelectorAll(".yonalish-tanlash-tugma");
+  tugmalar.forEach((tugma) => {
+    const yonalishId = tugma.dataset.id;
+    if (yonalishId && yonalishTanlanganmi(yonalishId)) {
+      tugmaniTanlanganHolatgaOtkazish(tugma);
+    }
+  });
+}
+
+/**
+ * Pastki qismdagi xabar oynasini topadi yoki kerak bo‘lsa yaratadi.
+ * @returns {HTMLDivElement}
+ */
+function xabarQutisiniOlish() {
+  let quti = document.getElementById("yonalish-xabar-qutisi");
+  if (!quti) {
+    quti = document.createElement("div");
+    quti.id = "yonalish-xabar-qutisi";
+    quti.className = "xabar-qutisi";
+    quti.setAttribute("role", "status");
+    quti.setAttribute("aria-live", "polite");
+    document.body.appendChild(quti);
+  }
+  return quti;
+}
+
+/**
+ * Foydalanuvchiga 2 soniyalik pastki xabar ko‘rsatadi.
+ * @param {string} matn
+ * @param {boolean} ogohlantirishmi
+ */
+function xabarKorsatish(matn, ogohlantirishmi = false) {
+  const quti = xabarQutisiniOlish();
+  quti.textContent = matn;
+  quti.classList.toggle("ogohlantirish", ogohlantirishmi);
+  quti.classList.add("korinadigan");
+
+  if (xabarTaymeri) {
+    clearTimeout(xabarTaymeri);
+  }
+
+  xabarTaymeri = setTimeout(() => {
+    quti.classList.remove("korinadigan");
+  }, XABAR_DAVOMIYLIGI);
+}
+
+/**
+ * IT yo‘nalishini tanlash jarayonini bajaradi.
+ * @param {string} yonalishId
+ * @param {string} yonalishNomi
+ */
+function yonalishniTanlash(yonalishId, yonalishNomi) {
+  if (!yonalishId || !yonalishNomi) {
+    return;
+  }
+
+  if (yonalishTanlanganmi(yonalishId)) {
+    xabarKorsatish(`${yonalishNomi} yo‘nalishi allaqachon tanlangan.`, true);
+    console.log(
+      "Allaqachon tanlangan yo‘nalish:",
+      yonalishNomi,
+      "| Jami tanlangan yo‘nalishlar soni:",
+      tanlanganYonalishlar.length
+    );
+    return;
+  }
+
+  const yangiYonalish = {
+    id: yonalishId,
+    nomi: yonalishNomi,
+    tanlanganVaqt: new Date().toISOString()
+  };
+
+  tanlanganYonalishlar.push(yangiYonalish);
+  yonalishlarniSaqlash(yangiYonalish);
+  sarlavhaSoniniYangilash();
+  barchaTugmalarniYangilash();
+
+  xabarKorsatish(
+    `${yonalishNomi} yo‘nalishi tanlandi. BilimXarita AI sizning bilim darajangizni aniqlashga tayyor!`
+  );
+
+  console.log(
+    "Tanlangan yo‘nalish:",
+    yonalishNomi,
+    "| Tanlangan yo‘nalishlar soni:",
+    tanlanganYonalishlar.length
+  );
+}
+
+/**
+ * Barcha yo‘nalish tanlash tugmalariga hodisa tinglovchi ulaydi.
+ */
+function tugmalarniFaollashtirish() {
+  const tugmalar = document.querySelectorAll(".yonalish-tanlash-tugma");
+  tugmalar.forEach((tugma) => {
+    tugma.addEventListener("click", () => {
+      const yonalishId = tugma.dataset.id;
+      const yonalishNomi = tugma.dataset.nomi;
+      yonalishniTanlash(yonalishId, yonalishNomi);
+    });
+  });
+}
+
+/**
+ * Keyinchalik diagnostika sahifasi va tahlil dvigatelini ulash uchun tayyor struktura.
+ */
+const diagnostikaBoshqaruvi = {
+  tanlanganYonalishlarniOlish() {
+    return [...tanlanganYonalishlar];
+  },
+
+  oxirgiYonalishniOlish() {
+    if (tanlanganYonalishlar.length > 0) {
+      return tanlanganYonalishlar[tanlanganYonalishlar.length - 1];
+    }
+    try {
+      const saqlangan = localStorage.getItem(OXIRGI_YONALISH_KALITI);
+      return saqlangan ? JSON.parse(saqlangan) : null;
+    } catch (xato) {
+      return null;
+    }
+  },
+
+  diagnostikagaTayyorlash(yonalishId) {
+    const topilganYonalish = tanlanganYonalishlar.find(
+      (yonalish) => yonalish.id === yonalishId
+    );
+    if (!topilganYonalish) {
+      return null;
+    }
+    yonalishlarniSaqlash(topilganYonalish);
+    return topilganYonalish;
+  },
+
+  tanlovniTozalash() {
+    tanlanganYonalishlar = [];
+    try {
+      localStorage.removeItem(SAQLASH_KALITI);
+      localStorage.removeItem(OXIRGI_YONALISH_KALITI);
+    } catch (xato) {
+      // Xotira tozalanmasa ham holat yangilanadi
+    }
+    sarlavhaSoniniYangilash();
+    document.querySelectorAll(".yonalish-tanlash-tugma").forEach((tugma) => {
+      tugma.textContent = "Yo‘nalishni tanlash";
+      tugma.classList.remove("tanlandi");
+      tugma.removeAttribute("aria-pressed");
+    });
+  }
+};
+
+window.BilimXaritaDiagnostika = diagnostikaBoshqaruvi;
+
+/**
+ * Sahifa yuklanganda boshlang‘ich holatni tiklaydi va tugmalarni ulaydi.
+ */
+function ilovaniIshgaTushirish() {
+  tanlanganYonalishlar = saqlanganYonalishlarniYuklash();
+  sarlavhaSoniniYangilash();
+  barchaTugmalarniYangilash();
+  tugmalarniFaollashtirish();
+}
+
+document.addEventListener("DOMContentLoaded", ilovaniIshgaTushirish);
